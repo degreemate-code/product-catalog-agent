@@ -1,0 +1,21 @@
+# Agent framework (versions pinned by the brief)
+langchain==1.0.4
+langgraph==1.0.3
+# Must match langgraph 1.0.3: newer langgraph-prebuilt imports symbols that
+# langgraph 1.0.3 does not have, which breaks `from langchain.agents import create_agent`.
+langgraph-prebuilt==1.0.2
+langgraph-checkpoint==3.0.1
+langchain-core==1.0.7
+
+# Model providers (only the one you use needs an API key)
+langchain-openai==1.0.3
+langchain-anthropic==1.0.4
+
+# Search
+scikit-learn==1.10.0
+numpy==2.5.5
+
+# Utilities and tests
+pydantic==2.14.4
+python-dotenv==1.2.4
+pytest==9.2.0

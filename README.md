@@ -1,62 +1,56 @@
-# Product Catalog — starter kit
+# Product Catalog Research Agent
 
-This repo gives you the data layer for the pre-task. You build the agent on top
-of it.
+A LangChain agent that helps a user find industrial and electrical products in a 63-item catalog, ask about price and stock, and build a shortlist with quantities. Built on the starter kit at https://github.com/aseriousco/product-catalog-kit (`catalog/` and `data/` are unchanged).
 
-**The task itself is on the brief you were sent.** This README covers only what
-is in the box.
+- Agent: `create_agent` from `langchain.agents` (langchain 1.0.4, langgraph 1.0.3)
+- Four tools: `search_products` (async, hybrid search), `get_product_details`, `add_to_shortlist`, `get_shortlist`
+- State with a custom shortlist reducer (merge by id, sum quantities, replace signal)
+- Middleware around every model call (latency and invented-id audit)
+- Hybrid search: TF-IDF semantic plus keyword on names and codes, with exact-match and agreement bonuses and a confidence threshold
+- Eval: top-1 13/20 (default) against the vendor's 10/20, with failing queries listed
 
-```
-data/products.json     63 products, 10 categories
-catalog/service.py     the catalog backend your agent calls
-eval/queries.json      20 query -> expected product pairs, for section 5
-```
+Write-up: [docs/WRITEUP.md](docs/WRITEUP.md). CatalogService findings: [docs/catalog_findings.md](docs/catalog_findings.md).
 
-## The catalog service
+## Setup
 
-```python
-from catalog import CatalogService, ProductNotFound
+Python 3.11+ (tested on 3.13).
 
-svc = CatalogService()
-
-svc.search("hex bolt")                        # ranked rows
-svc.search("cable", category="Cables & Wiring", limit=5, offset=0)
-await svc.search_async("cable")               # same, for async callers
-svc.get_product("P-0001")                     # one row, raises ProductNotFound
-svc.list_categories()                         # every category in the data
-svc.all_products()                            # the whole catalog
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env             # then set AGENT_MODEL and its API key
 ```
 
-`search()` ranks on name, code and description with simple keyword overlap.
-That is all it does. The hybrid scoring, confidence thresholds and
-disambiguation the task asks for are yours to build on top — do not expect this
-layer to do them for you.
+## Run
 
-## Product schema
+```bash
+python -m src.cli                   # chat with the agent (needs .env)
+python -m pytest                    # tests, no API key needed
+python -m eval.run_eval             # baseline / v1 / v2 eval, writes eval/results/
+python -m scripts.demo --live       # three demo conversations with a real model -> demo/*.live.md
+python -m scripts.demo --scripted   # same conversations, no API key -> demo/*.scripted.md
+```
 
-| field | notes |
-|---|---|
-| `id` | string, stable, the primary key |
-| `code` | the SKU as entered by the merchandising team |
-| `name` | the display name |
-| `category` | free text |
-| `description` | free text, length varies a lot |
-| `price` | number, or `null` |
-| `currency` | ISO code |
-| `uom` | unit of measure — `PCS`, `MTR`, `BOX`, `SET`, `ROL`, `PRS` |
-| `stock` | number, or `null` |
+In `--scripted` mode the model's tool choices are written in advance and its replies are built from the real tool results; the tools, state, reducer, checkpointer and middleware are the real ones. Each transcript says which mode produced it.
 
-## Before you build on it
+## Layout
 
-This is a real catalog export and it is supplied as-is. **Treat
-`CatalogService` the way you would treat a third-party API you did not write
-and cannot patch:** verify that it does what its signature says before you build
-a feature on top of it, and say in your write-up what you verified and how.
-
-Do not edit `data/products.json` or `catalog/service.py`. If something in either
-one looks wrong to you, that is a finding — put it in the write-up.
-
-## Requirements
-
-Python 3.10+. The data layer itself has no third-party dependencies; add
-whatever your agent needs to your own `requirements.txt`.
+```
+src/
+  state.py              AgentState and the add_shortlist_items reducer
+  tools.py              the four tools
+  agent.py              create_agent wiring: prompt, tools, state, middleware, checkpointer
+  middleware.py         ModelCallAudit (wraps the model call)
+  prompts.py            system prompt
+  cli.py                terminal chat
+  scripted_model.py     replay model for tests and scripted demos
+  services/
+    catalog_client.py   boundary around CatalogService, with workarounds for its defects
+    hybrid_search.py    scoring formula and SearchConfig
+    truncation.py       2,000-character budget for tool results
+eval/run_eval.py        top-1 eval with failing query names
+tests/                  contract, reducer, search, tools and agent-flow tests
+scripts/demo.py         demo transcripts
+docs/                   write-up and findings
+```
