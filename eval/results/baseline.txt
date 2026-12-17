@@ -1,0 +1,15 @@
+baseline (CatalogService.search): top-1 10/20
+
+Failing queries:
+  - "armoured cable 6mm": expected P-0022 (Armoured Cable 6.0mm), got P-0013 (Armoured Cable 4.0mm)
+  - "TORQMAX": expected P-0043 (Torque Wrench 1/2 inch Drive 40-210Nm), got P-0042 (TORQMAX)
+  - "wd40": expected P-0055 (WD-40/400ML), got no result
+  - "elcb": expected P-0026 (RCCB 40A 30mA), got no result
+  - "hard hat with vents": expected P-0049 (Safety Helmet Vented), got P-0016 (Coaxial Cable RG6)
+  - "rust loosener can": expected P-0055 (WD-40/400ML), got P-0061 (Gate Valve 50mm)
+  - "disposable hand protection": expected P-0050 (Nitrile Gloves Box 100), got P-0029 (Surge Protection Device Type 2 40kA)
+  - "fluorescent worker jacket": expected P-0052 (High Visibility Vest), got no result
+  - "spike arrestor for switchboard": expected P-0029 (Surge Protection Device Type 2 40kA), got P-0002 (Hex Bolt M12 x 50mm HD)
+  - "dynabolt": expected P-0007 (Anchor Bolt 10 x 100mm), got no result
+
+Off-catalog queries that still returned results: 0/8

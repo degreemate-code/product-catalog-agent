@@ -1,0 +1,6 @@
+baseline (CatalogService.search) -> v1 hybrid (default SearchConfig): 10/20 -> 13/20
+  now passing: "armoured cable 6mm", "TORQMAX", "wd40"
+  now failing: none
+v1 hybrid (default SearchConfig) -> v2 hybrid (min_score 0.12 -> 0.05): 13/20 -> 14/20
+  now passing: "spike arrestor for switchboard"
+  now failing: none

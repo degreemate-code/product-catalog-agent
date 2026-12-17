@@ -1,0 +1,12 @@
+v1 hybrid (default SearchConfig): top-1 13/20
+
+Failing queries:
+  - "elcb": expected P-0026 (RCCB 40A 30mA), got no result
+  - "hard hat with vents": expected P-0049 (Safety Helmet Vented), got no result
+  - "rust loosener can": expected P-0055 (WD-40/400ML), got no result
+  - "disposable hand protection": expected P-0050 (Nitrile Gloves Box 100), got P-0029 (Surge Protection Device Type 2 40kA)
+  - "fluorescent worker jacket": expected P-0052 (High Visibility Vest), got no result
+  - "spike arrestor for switchboard": expected P-0029 (Surge Protection Device Type 2 40kA), got no result
+  - "dynabolt": expected P-0007 (Anchor Bolt 10 x 100mm), got no result
+
+Off-catalog queries that still returned results: 0/8

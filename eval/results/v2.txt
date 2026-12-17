@@ -1,0 +1,12 @@
+v2 hybrid (min_score 0.12 -> 0.05): top-1 14/20
+
+Failing queries:
+  - "elcb": expected P-0026 (RCCB 40A 30mA), got no result
+  - "hard hat with vents": expected P-0049 (Safety Helmet Vented), got P-0051 (Safety Goggles Clear)
+  - "rust loosener can": expected P-0055 (WD-40/400ML), got no result
+  - "disposable hand protection": expected P-0050 (Nitrile Gloves Box 100), got P-0029 (Surge Protection Device Type 2 40kA)
+  - "fluorescent worker jacket": expected P-0052 (High Visibility Vest), got P-0031 (Switched Socket 2 Gang 13A Metal Clad)
+  - "dynabolt": expected P-0007 (Anchor Bolt 10 x 100mm), got P-0009 (Hex Bolt M16 x 80mm)
+
+Off-catalog queries that still returned results: 1/8
+  - "welding rod"
